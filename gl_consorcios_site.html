@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GL Consórcios - Veículos e Imóveis</title>
+  <meta name="description" content="GL Consórcios - Simule seu consórcio ou empréstimo para veículos e imóveis. Atendimento rápido com robô-chat e equipe humana." />
+  <style>
+    :root{
+      --bordo: #6B0F1A; /* vermelho bordo */
+      --cinza-claro: #f3f4f6;
+      --text-dark: #1f2937;
+      --accent: var(--bordo);
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--cinza-claro),#ffffff);color:var(--text-dark);-webkit-font-smoothing:antialiased}
+    header{background:linear-gradient(90deg,rgba(107,15,26,0.95),rgba(107,15,26,0.85));color:white;padding:28px 40px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:10px;background:white;display:flex;align-items:center;justify-content:center;color:var(--bordo);font-weight:700;font-size:20px}
+    nav a{color:rgba(255,255,255,0.9);margin-left:18px;text-decoration:none;font-weight:600}
+    .hero{padding:56px 40px;display:flex;gap:40px;align-items:center}
+    .hero-left{flex:1}
+    .hero h1{font-size:40px;margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:rgba(255,255,255,0.95)}
+    .cta{background:white;color:var(--bordo);padding:12px 18px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+    .hero-right{flex:1;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+    .card-large{width:320px;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(16,24,40,0.12)}
+    .card-large img{width:100%;height:220px;object-fit:cover;display:block}
+    main{padding:44px 40px}
+    .section{margin-bottom:36px}
+
+    /* Simulador */
+    .sim-card{background:white;border-radius:12px;padding:20px;box-shadow:0 6px 24px rgba(16,24,40,0.06)}
+    .tabs{display:flex;gap:8px;margin-bottom:18px}
+    .tab{padding:8px 12px;border-radius:8px;cursor:pointer;border:1px solid #eee}
+    .tab.active{background:var(--bordo);color:white;border-color:var(--bordo)}
+    .form-row{display:flex;gap:12px;margin-bottom:12px}
+    .form-row .field{flex:1}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input[type=number],input[type=text],select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd}
+    .result{margin-top:12px;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(107,15,26,0.06),rgba(107,15,26,0.02));font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+
+    /* Gallery */
+    .gallery img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+
+    /* Chat widget */
+    .chat-btn{position:fixed;right:22px;bottom:22px;background:var(--bordo);color:white;border-radius:999px;padding:14px 16px;box-shadow:0 10px 30px rgba(107,15,26,0.25);border:none;cursor:pointer}
+    .chat-window{position:fixed;right:22px;bottom:82px;width:360px;max-width:calc(100% - 40px);background:white;border-radius:12px;box-shadow:0 18px 50px rgba(16,24,40,0.18);overflow:hidden;display:none;flex-direction:column}
+    .chat-header{background:var(--bordo);color:white;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+    .chat-messages{padding:14px;height:300px;overflow:auto;background:linear-gradient(180deg,#fff,#f8f8f8);display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:78%;padding:10px;border-radius:10px}
+    .msg.user{align-self:flex-end;background:linear-gradient(180deg,rgba(107,15,26,0.9),rgba(107,15,26,0.8));color:white}
+    .msg.bot{align-self:flex-start;background:#f1f5f9;color:var(--text-dark)}
+    .chat-input{display:flex;border-top:1px solid #eee;padding:10px}
+    .chat-input input{flex:1;padding:10px;border-radius:8px;border:1px solid #ddd}
+    .chat-input button{margin-left:8px;padding:10px 12px;border-radius:8px;border:none;background:var(--bordo);color:white}
+
+    footer{padding:24px 40px;background:#fff;border-top:1px solid #eee;margin-top:28px}
+    @media(max-width:780px){.hero{flex-direction:column;text-align:center}.hero-right{order:-1}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">GL</div>
+      <div>
+        <div style="font-weight:800;letter-spacing:0.6px">GL Consórcios</div>
+        <div style="font-size:13px;opacity:0.9">Veículos • Imóveis • Soluções Financeiras</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#simulador">Simulador</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Realize seu sonho com parcelas que cabem no bolso</h1>
+      <p>Consórcios para veículos e imóveis, com simulações rápidas e atendimento automático 24/7. Planos flexíveis, equipe especializada e total transparência.</p>
+      <button class="cta" onclick="document.getElementById('simulador').scrollIntoView({behavior:'smooth'})">Simule agora</button>
+    </div>
+    <div class="hero-right">
+      <div class="card-large">
+        <img src="https://source.unsplash.com/collection/190727/800x600" alt="Carro premium" />
+      </div>
+      <div class="card-large">
+        <img src="https://source.unsplash.com/collection/1421049/800x600" alt="Casa de luxo" />
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="simulador" class="section">
+      <h2>Simuladores e Calculadoras</h2>
+      <div class="grid">
+        <div class="sim-card">
+          <div class="tabs">
+            <div class="tab active" data-tab="consorcio-imovel">Consórcio - Imóvel</div>
+            <div class="tab" data-tab="consorcio-veiculo">Consórcio - Veículo</div>
+            <div class="tab" data-tab="emprestimo">Simulador Empréstimo</div>
+          </div>
+
+          <div id="consorcio-imovel" class="tab-content">
+            <div class="form-row">
+              <div class="field">
+                <label>Valor do imóvel (R$)</label>
+                <input id="imovel-valor" type="number" value="500000" />
+              </div>
+              <div class="field">
+                <label>Prazo (meses)</label>
+                <input id="imovel-prazo" type="number" value="120" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Percentual de taxa administrativa (%)</label>
+                <input id="imovel-taxa" type="number" value="15" />
+              </div>
+              <div class="field">
+                <label>Oferta de lance (R$) — opcional</label>
+                <input id="imovel-lance" type="number" value="0" />
+              </div>
+            </div>
+            <button class="cta" onclick="calcularConsorcio('imovel')">Calcular</button>
+            <div id="imovel-resultado" class="result" style="display:none"></div>
+          </div>
+
+          <div id="consorcio-veiculo" class="tab-content" style="display:none">
+            <div class="form-row">
+              <div class="field">
+                <label>Valor do veículo (R$)</label>
+                <input id="veiculo-valor" type="number" value="120000" />
+              </div>
+              <div class="field">
+                <label>Prazo (meses)</label>
+                <input id="veiculo-prazo" type="number" value="80" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Taxa administrativa (%)</label>
+                <input id="veiculo-taxa" type="number" value="12" />
+              </div>
+              <div class="field">
+                <label>Entrada/Adiantamento (R$)</label>
+                <input id="veiculo-entrada" type="number" value="0" />
+              </div>
+            </div>
+            <button class="cta" onclick="calcularConsorcio('veiculo')">Calcular</button>
+            <div id="veiculo-resultado" class="result" style="display:none"></div>
+          </div>
+
+          <div id="emprestimo" class="tab-content" style="display:none">
+            <div class="form-row">
+              <div class="field">
+                <label>Valor do empréstimo (R$)</label>
+                <input id="emp-valor" type="number" value="50000" />
+              </div>
+              <div class="field">
+                <label>Prazo (meses)</label>
+                <input id="emp-prazo" type="number" value="36" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label>Taxa de juros mensal (%)</label>
+                <input id="emp-juros" type="number" value="1.5" step="0.01" />
+              </div>
+              <div class="field">
+                <label>Seguros e tarifas (R$)</label>
+                <input id="emp-tarifas" type="number" value="0" />
+              </div>
+            </div>
+            <button class="cta" onclick="calcularEmprestimo()">Calcular</button>
+            <div id="emp-resultado" class="result" style="display:none"></div>
+          </div>
+
+        </div>
+
+        <!-- Info card -->
+        <div class="sim-card">
+          <h3>Por que escolher GL?</h3>
+          <ul>
+            <li>Atendimento 24/7 com nosso robô-chat e suporte humano.</li>
+            <li>Transparência total: taxas claras e simulações instantâneas.</li>
+            <li>Planos personalizados para seu perfil e objetivo.</li>
+          </ul>
+          <div style="margin-top:12px">
+            <strong>Fale com a gente:</strong>
+            <p style="margin:6px 0">Telefone: (00) 0 0000-0000 • Email: contato@glconsorcios.com</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="galeria" class="section">
+      <h2>Galeria — Carros e Imóveis</h2>
+      <div class="grid gallery">
+        <div><img src="https://source.unsplash.com/collection/190727/1200x900?sig=1" alt="Carro 1"/></div>
+        <div><img src="https://source.unsplash.com/collection/190727/1200x900?sig=2" alt="Carro 2"/></div>
+        <div><img src="https://source.unsplash.com/collection/1421049/1200x900?sig=3" alt="Casa 1"/></div>
+        <div><img src="https://source.unsplash.com/collection/1421049/1200x900?sig=4" alt="Casa 2"/></div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <h2>Entre em contato</h2>
+      <div class="sim-card">
+        <form onsubmit="event.preventDefault(); alert('Mensagem enviada — iremos responder em breve!')">
+          <div class="form-row">
+            <div class="field"><label>Nome</label><input type="text" required/></div>
+            <div class="field"><label>Email</label><input type="text" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="field" style="flex:1"><label>Tipo de interesse</label>
+              <select><option>Consórcio - Imóvel</option><option>Consórcio - Veículo</option><option>Empréstimo</option></select>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label>Mensagem</label>
+            <textarea style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd" rows="4"></textarea>
+          </div>
+          <div style="margin-top:12px;text-align:right">
+            <button class="cta" type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div>
+        <strong>GL Consórcios</strong>
+        <div style="font-size:13px;opacity:0.8">© <span id="ano"></span> Todos os direitos reservados</div>
+      </div>
+      <div style="font-size:14px">Siga-nos nas redes • Instagram • Facebook</div>
+    </div>
+  </footer>
+
+  <!-- Chat widget -->
+  <button class="chat-btn" id="chatBtn">💬 Atendimento</button>
+  <div class="chat-window" id="chatWindow" role="dialog" aria-label="Chat de atendimento">
+    <div class="chat-header">
+      <div>Atendimento GL - Robô</div>
+      <button style="background:transparent;border:none;color:white;cursor:pointer" id="closeChat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Olá! Sou o assistente virtual da GL. Em que posso ajudar hoje? Você pode digitar: "simular", "planos", "falar com atendente".</div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" placeholder="Digite sua mensagem..." />
+      <button id="sendChat">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('ano').innerText = new Date().getFullYear();
+
+    // tabs
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(c=>c.style.display='none');
+      document.getElementById(t.dataset.tab).style.display = 'block';
+    }));
+
+    // calculos
+    function formatBRL(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+
+    function calcularConsorcio(tipo){
+      if(tipo==='imovel'){
+        const valor = Number(document.getElementById('imovel-valor').value)||0;
+        const prazo = Number(document.getElementById('imovel-prazo').value)||1;
+        const taxa = Number(document.getElementById('imovel-taxa').value)||0;
+        const lance = Number(document.getElementById('imovel-lance').value)||0;
+        const taxaAdmin = valor * (taxa/100);
+        const total = valor + taxaAdmin - lance;
+        const parcela = total / prazo;
+        const resultado = document.getElementById('imovel-resultado');
+        resultado.style.display='block';
+        resultado.innerHTML = `Parcela estimada: <span>${formatBRL(parcela)}</span> <br>Valor total do plano (com taxa): ${formatBRL(total)} <br>Taxa administrativa: ${formatBRL(taxaAdmin)}`;
+      }
+      if(tipo==='veiculo'){
+        const valor = Number(document.getElementById('veiculo-valor').value)||0;
+        const prazo = Number(document.getElementById('veiculo-prazo').value)||1;
+        const taxa = Number(document.getElementById('veiculo-taxa').value)||0;
+        const entrada = Number(document.getElementById('veiculo-entrada').value)||0;
+        const taxaAdmin = valor * (taxa/100);
+        const total = valor + taxaAdmin - entrada;
+        const parcela = total / prazo;
+        const resultado = document.getElementById('veiculo-resultado');
+        resultado.style.display='block';
+        resultado.innerHTML = `Parcela estimada: <span>${formatBRL(parcela)}</span> <br>Valor total do plano (com taxa): ${formatBRL(total)} <br>Taxa administrativa: ${formatBRL(taxaAdmin)}`;
+      }
+    }
+
+    function calcularEmprestimo(){
+      const valor = Number(document.getElementById('emp-valor').value)||0;
+      const prazo = Number(document.getElementById('emp-prazo').value)||1;
+      const juros = Number(document.getElementById('emp-juros').value)||0;
+      const tarifas = Number(document.getElementById('emp-tarifas').value)||0;
+      // cálculo de parcela fixa (sistema PRICE)
+      const i = juros/100;
+      const parcela = (valor * i) / (1 - Math.pow(1+i, -prazo));
+      const total = (parcela * prazo) + tarifas;
+      const resultado = document.getElementById('emp-resultado');
+      resultado.style.display='block';
+      if(!isFinite(parcela)){ resultado.innerHTML = 'Verifique os valores inseridos.'; return }
+      resultado.innerHTML = `Parcela estimada: <span>${formatBRL(parcela)}</span> <br>Valor total a pagar (com tarifas): ${formatBRL(total)}`;
+    }
+
+    // chat widget behavior (robô simples)
+    const chatBtn = document.getElementById('chatBtn');
+    const chatWindow = document.getElementById('chatWindow');
+    const closeChat = document.getElementById('closeChat');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendChat = document.getElementById('sendChat');
+
+    chatBtn.addEventListener('click', ()=>{chatWindow.style.display='flex'; chatInput.focus();});
+    closeChat.addEventListener('click', ()=>{chatWindow.style.display='none';});
+
+    function botReply(text){
+      const lower = text.toLowerCase();
+      let reply = "Desculpe, não entendi. Digite: 'simular', 'planos', 'falar com atendente'.";
+      if(lower.includes('simular')) reply = 'Claro — vá até a seção Simulador e escolha Consórcio ou Empréstimo. Posso executar uma simulação básica aqui também.';
+      if(lower.includes('planos')) reply = 'Oferecemos planos de 24 a 180 meses para veículos e 60 a 200 meses para imóveis. Taxas administrativas variam por plano.';
+      if(lower.includes('atendente')|| lower.includes('humano')) reply = 'Solicitação recebida. Um atendente humano entrará em contato pelo email/telefone informado.';
+      if(lower.includes('valores')|| lower.includes('parcelas')) reply = 'Informe o valor desejado e o prazo (em meses) que eu calculo uma estimativa.';
+      appendMessage(reply,'bot');
+    }
+
+    function appendMessage(text, who){
+      const d = document.createElement('div'); d.className = 'msg ' + (who==='user'?'user':'bot'); d.innerText = text; chatMessages.appendChild(d); chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    sendChat.addEventListener('click', ()=>{
+      const txt = chatInput.value.trim(); if(!txt) return; appendMessage(txt,'user'); chatInput.value=''; setTimeout(()=>botReply(txt),700);
+    });
+    chatInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ sendChat.click(); } });
+
+  </script>
+</body>
+</html>
